@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hussein Bakr — Digital Marketing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2044;
+    --blue: #1a56db;
+    --blue-light: #3b82f6;
+    --gold: #f0a500;
+    --gold-light: #fbbf24;
+    --white: #ffffff;
+    --gray: #8a99b3;
+    --border: rgba(255,255,255,0.08);
+    --green: #10b981;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; cursor: none; }
+  .cursor { width: 12px; height: 12px; background: var(--gold); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .2s, height .2s; mix-blend-mode: difference; }
+  .cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--gold); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .18s ease; opacity: .6; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 22px 60px; background: rgba(10,22,40,.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { font-size: .8rem; font-weight: 500; color: var(--gray); text-decoration: none; letter-spacing: .1em; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 140px 60px 80px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(26,86,219,.15) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 15% 80%, rgba(240,165,0,.08) 0%, transparent 60%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(240,165,0,.1); border: 1px solid rgba(240,165,0,.3); border-radius: 100px; padding: 6px 16px; font-size: .72rem; font-weight: 600; color: var(--gold); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 28px; animation: fadeUp .8s ease both; }
+  .hero-tag::before { content: ""; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem,7vw,5.5rem); font-weight: 900; line-height: 1.05; margin-bottom: 20px; animation: fadeUp .8s .1s ease both; }
+  .hero h1 span { color: var(--gold); font-style: italic; }
+  .hero-sub { font-size: 1.05rem; color: var(--gray); line-height: 1.75; max-width: 560px; margin-bottom: 44px; font-weight: 300; animation: fadeUp .8s .2s ease both; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp .8s .3s ease both; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 14px 32px; border-radius: 4px; font-weight: 600; font-size: .88rem; text-decoration: none; letter-spacing: .04em; transition: all .2s; cursor: none; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,165,0,.35); }
+  .btn-outline { border: 1px solid rgba(255,255,255,.2); color: var(--white); padding: 14px 32px; border-radius: 4px; font-weight: 500; font-size: .88rem; text-decoration: none; transition: all .2s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { position: absolute; right: 60px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 20px; animation: fadeLeft .8s .4s ease both; }
+  .stat-card { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 14px; padding: 22px 28px; text-align: center; backdrop-filter: blur(8px); transition: all .3s; min-width: 158px; }
+  .stat-card:hover { border-color: rgba(240,165,0,.4); transform: translateX(-4px); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: .7rem; color: var(--gray); text-transform: uppercase; letter-spacing: .1em; margin-top: 6px; }
+
+  section { padding: 100px 60px; }
+  .section-label { font-size: .7rem; font-weight: 600; color: var(--gold); letter-spacing: .15em; text-transform: uppercase; margin-bottom: 10px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,2.8rem); font-weight: 700; line-height: 1.15; margin-bottom: 52px; }
+  .section-title span { color: var(--gold); font-style: italic; }
+  .divider { height: 1px; background: var(--border); margin: 0 60px; }
+
+  /* METRICS */
+  .metrics-section { background: var(--navy-mid); }
+  .metrics-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .metric-box { background: var(--navy-mid); padding: 44px 28px; text-align: center; position: relative; overflow: hidden; transition: background .3s; }
+  .metric-box::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--gold)); transform: scaleX(0); transition: transform .4s; transform-origin: left; }
+  .metric-box:hover { background: rgba(26,86,219,.08); }
+  .metric-box:hover::before { transform: scaleX(1); }
+  .metric-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .metric-val { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; line-height: 1; }
+  .metric-val .ac { color: var(--gold); }
+  .metric-val .sm { font-size: 1.3rem; }
+  .metric-desc { font-size: .78rem; color: var(--gray); margin-top: 8px; line-height: 1.6; }
+  .metric-up { font-size: .7rem; color: var(--green); font-weight: 600; margin-top: 6px; }
+
+  /* CASE STUDY */
+  .case-hero { background: linear-gradient(135deg, rgba(26,86,219,.12) 0%, rgba(240,165,0,.05) 100%); border: 1px solid rgba(26,86,219,.25); border-radius: 20px; padding: 44px; margin-bottom: 28px; position: relative; overflow: hidden; }
+  .case-hero::before { content: ""; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(240,165,0,.07) 0%, transparent 70%); border-radius: 50%; }
+  .case-label { font-size: .68rem; font-weight: 600; color: var(--gold); letter-spacing: .15em; text-transform: uppercase; margin-bottom: 8px; }
+  .case-title { font-family: 'Playfair Display', serif; font-size: 1.85rem; font-weight: 700; margin-bottom: 12px; }
+  .case-sub { font-size: .87rem; color: var(--gray); line-height: 1.75; max-width: 600px; margin-bottom: 28px; }
+  .case-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .tag { font-size: .67rem; padding: 4px 12px; border-radius: 100px; background: rgba(26,86,219,.12); border: 1px solid rgba(26,86,219,.25); color: var(--blue-light); font-weight: 600; }
+  .tag.gold { background: rgba(240,165,0,.1); border-color: rgba(240,165,0,.3); color: var(--gold); }
+  .kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .kpi-box { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 20px 18px; }
+  .kpi-val { font-family: 'DM Mono', monospace; font-size: 1.5rem; font-weight: 500; color: var(--gold); display: block; margin-bottom: 4px; }
+  .kpi-label { font-size: .7rem; color: var(--gray); text-transform: uppercase; letter-spacing: .07em; }
+  .kpi-note { font-size: .66rem; color: var(--green); margin-top: 4px; font-weight: 600; }
+
+  .channels-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .channel-card { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: all .3s; }
+  .channel-card:hover { border-color: rgba(26,86,219,.4); transform: translateY(-3px); }
+  .channel-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .channel-name { font-weight: 700; font-size: .98rem; margin-bottom: 4px; }
+  .channel-period { font-size: .7rem; color: var(--gray); margin-bottom: 20px; font-family: 'DM Mono', monospace; }
+  .ch-stat { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .ch-stat:last-child { border-bottom: none; }
+  .ch-label { font-size: .77rem; color: var(--gray); }
+  .ch-val { font-family: 'DM Mono', monospace; font-size: .86rem; font-weight: 500; }
+  .ch-val.gold { color: var(--gold); }
+  .ch-val.green { color: var(--green); }
+
+  .spotlight-card { background: linear-gradient(135deg, rgba(240,165,0,.08) 0%, rgba(26,86,219,.06) 100%); border: 1px solid rgba(240,165,0,.2); border-radius: 16px; padding: 36px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; margin-top: 28px; }
+  .sp-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+  .sp-desc { font-size: .84rem; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+  .sp-stats { display: flex; gap: 28px; }
+  .sp-val { font-family: 'DM Mono', monospace; font-size: 1.45rem; color: var(--gold); display: block; }
+  .sp-label { font-size: .68rem; color: var(--gray); text-transform: uppercase; letter-spacing: .07em; }
+  .sp-badge { background: rgba(240,165,0,.1); border: 1px solid rgba(240,165,0,.3); border-radius: 12px; padding: 22px 28px; text-align: center; white-space: nowrap; }
+  .sb-val { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--gold); font-weight: 900; display: block; }
+  .sb-label { font-size: .7rem; color: var(--gray); text-transform: uppercase; letter-spacing: .08em; }
+
+  .content-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+  .content-card { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: all .3s; }
+  .content-card:hover { border-color: rgba(240,165,0,.3); transform: translateY(-3px); }
+  .organic-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.25); border-radius: 100px; padding: 4px 12px; font-size: .67rem; font-weight: 600; color: var(--green); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+  .cp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .cp-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .cp-name { font-weight: 700; font-size: .95rem; }
+  .cp-period { font-size: .7rem; color: var(--gray); font-family: 'DM Mono', monospace; margin-left: auto; }
+  .cm-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .cm { background: rgba(255,255,255,.03); border-radius: 8px; padding: 12px 14px; }
+  .cm-val { font-family: 'DM Mono', monospace; font-size: 1.1rem; color: var(--gold); display: block; }
+  .cm-label { font-size: .66rem; color: var(--gray); text-transform: uppercase; letter-spacing: .07em; margin-top: 2px; }
+
+  .clients-section { background: var(--navy-mid); }
+  .clients-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 14px; }
+  .client-card { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: all .3s; }
+  .client-card:hover { border-color: rgba(240,165,0,.35); transform: translateY(-3px); }
+  .cl-star { width: 34px; height: 34px; border-radius: 8px; background: rgba(240,165,0,.1); border: 1px solid rgba(240,165,0,.2); display: flex; align-items: center; justify-content: center; font-size: .95rem; margin-bottom: 10px; }
+  .cl-name { font-weight: 700; font-size: .92rem; margin-bottom: 4px; line-height: 1.3; }
+  .cl-type { font-size: .68rem; color: var(--gold); font-weight: 600; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 10px; }
+  .cl-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .cs { font-size: .62rem; padding: 3px 9px; border-radius: 100px; background: rgba(26,86,219,.1); border: 1px solid rgba(26,86,219,.2); color: var(--blue-light); font-weight: 500; }
+
+  .tools-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .tg-title { font-size: .7rem; font-weight: 600; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .tool-list { display: flex; flex-direction: column; gap: 8px; }
+  .tool-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 8px; font-size: .82rem; transition: all .2s; }
+  .tool-item:hover { border-color: rgba(26,86,219,.4); background: rgba(26,86,219,.06); }
+
+  .certs-section { background: var(--navy-mid); }
+  .certs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; }
+  .cert-card { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; transition: all .3s; }
+  .cert-card:hover { border-color: rgba(240,165,0,.3); }
+  .cert-icon { width: 38px; height: 38px; flex-shrink: 0; border-radius: 9px; background: rgba(240,165,0,.1); border: 1px solid rgba(240,165,0,.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .cert-name { font-weight: 600; font-size: .83rem; margin-bottom: 3px; }
+  .cert-issuer { font-size: .7rem; color: var(--gray); }
+
+  .contact-section { background: linear-gradient(135deg, var(--navy-mid) 0%, rgba(26,86,219,.08) 100%); text-align: center; padding: 120px 60px; position: relative; overflow: hidden; }
+  .contact-section::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(240,165,0,.05) 0%, transparent 70%); }
+  .contact-sub { font-size: 1rem; color: var(--gray); margin-bottom: 44px; position: relative; z-index: 1; }
+  .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+  .contact-link { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 8px; padding: 14px 22px; font-size: .85rem; color: var(--white); text-decoration: none; transition: all .3s; font-weight: 500; cursor: none; }
+  .contact-link:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+  footer { padding: 26px 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: .75rem; color: var(--gray); }
+  footer span { font-family: 'DM Mono', monospace; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeLeft { from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)} }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+  @media(max-width:1000px){
+    nav{padding:18px 24px}.nav-links{gap:16px}
+    section{padding:70px 24px}.hero{padding:120px 24px 60px}
+    .hero-stats{position:static;transform:none;flex-direction:row;flex-wrap:wrap;margin-top:44px}
+    .metrics-grid,.kpi-row{grid-template-columns:repeat(2,1fr)}
+    .channels-grid,.content-grid,.tools-grid,.certs-grid{grid-template-columns:1fr}
+    .clients-row{grid-template-columns:repeat(2,1fr)}
+    .spotlight-card{grid-template-columns:1fr}
+    .divider{margin:0 24px}
+    footer{flex-direction:column;gap:8px;text-align:center;padding:22px}
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">HB.</div>
+  <div class="nav-links">
+    <a href="#metrics">Results</a>
+    <a href="#steigenberger">Steigenberger</a>
+    <a href="#content">Content</a>
+    <a href="#clients">Clients</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Digital Marketing Specialist — Hospitality</div>
+    <h1>Hussein<br><span>Bakr.</span></h1>
+    <p class="hero-sub">4+ years driving measurable digital growth for Egypt's leading hotel brands. Specialist in Google Ads, Meta, Email Marketing, SEO & AI chatbot strategy — with a proven $747K revenue record in a single year.</p>
+    <div class="hero-actions">
+      <a href="#steigenberger" class="btn-primary">View Case Studies</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">8<span style="color:var(--gray);font-size:1.2rem">+</span></div>
+      <div class="stat-label">Hotel Brands</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="font-size:1.55rem">34.7<span style="color:var(--gray);font-size:.9rem">x</span></div>
+      <div class="stat-label">Peak ROAS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- METRICS -->
+<section class="metrics-section" id="metrics">
+  <div class="reveal">
+    <div class="section-label">2025 — Steigenberger Aldau Resort</div>
+    <div class="section-title">Results That <span>Speak</span></div>
+  </div>
+  <div class="metrics-grid reveal">
+    <div class="metric-box">
+      <div class="metric-icon">💰</div>
+      <div class="metric-val"><span class="ac">$747</span><span class="sm">K</span></div>
+      <div class="metric-desc">Total revenue attributed across Google & Meta (Jan–Nov 2025)</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-icon">📈</div>
+      <div class="metric-val"><span class="ac">34.7</span><span class="sm">x</span></div>
+      <div class="metric-desc">Google Ads ROAS — $714K revenue on $20.6K spend</div>
+      <div class="metric-up">↑ Peak channel performance</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-icon">📧</div>
+      <div class="metric-val"><span class="ac">48</span><span class="sm">%</span></div>
+      <div class="metric-desc">Email open rate — 19 pts above industry average</div>
+      <div class="metric-up">↑ +10% vs. previous year</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-icon">👁️</div>
+      <div class="metric-val"><span class="ac">49.5</span><span class="sm">M</span></div>
+      <div class="metric-desc">Combined impressions across Google & Meta in 2025</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STEIGENBERGER ALDAU CASE STUDY -->
+<section id="steigenberger">
+  <div class="reveal">
+    <div class="section-label">Case Study — Full Year 2025</div>
+    <div class="section-title">Steigenberger <span>Aldau Resort</span></div>
+  </div>
+
+  <div class="case-hero reveal">
+    <div class="case-label">🏨 Steigenberger Aldau Resort — Red Sea, Egypt</div>
+    <div class="case-title">Multi-Channel Seasonal Campaigns</div>
+    <div class="case-sub">Full-year management of Google Ads (Performance Max + Search), Meta Ads, and multilingual Email Marketing for Steigenberger Aldau Resort. Campaigns targeted Germany, UK, Switzerland, GCC, Cairo & Giza — driving direct bookings and brand awareness across all key feeder markets.</div>
+    <div class="case-tags">
+      <span class="tag">Google Ads</span><span class="tag">Meta Ads</span><span class="tag">Email Marketing</span>
+      <span class="tag">Performance Max</span><span class="tag gold">DE · UK · CH · GCC · Cairo · Giza</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-box"><span class="kpi-val">$747,481</span><span class="kpi-label">Total Revenue (GA4)</span><div class="kpi-note">↑ Multi-channel attribution</div></div>
+      <div class="kpi-box"><span class="kpi-val">$38,267</span><span class="kpi-label">Total Ad Spend</span><div class="kpi-note">Google + Meta combined</div></div>
+      <div class="kpi-box"><span class="kpi-val">19.5x</span><span class="kpi-label">Blended ROAS</span><div class="kpi-note">↑ All channels</div></div>
+      <div class="kpi-box"><span class="kpi-val">49.5M</span><span class="kpi-label">Total Impressions</span><div class="kpi-note">Google + Meta 2025</div></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-bottom:16px"><div class="section-label" style="margin-bottom:0">Channel Breakdown</div></div>
+  <div class="channels-grid">
+
+    <div class="channel-card reveal">
+      <div class="channel-icon">🔍</div>
+      <div class="channel-name">Google Ads</div>
+      <div class="channel-period">Mar–Nov 2025 · Performance Max + Search</div>
+      <div class="ch-stat"><span class="ch-label">Total Spend</span><span class="ch-val">$20,590</span></div>
+      <div class="ch-stat"><span class="ch-label">Revenue (GA4)</span><span class="ch-val gold">$714,449</span></div>
+      <div class="ch-stat"><span class="ch-label">ROAS</span><span class="ch-val gold">34.7x</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Impressions</span><span class="ch-val">8,718,560</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Clicks</span><span class="ch-val">327,233</span></div>
+      <div class="ch-stat"><span class="ch-label">Avg. CTR</span><span class="ch-val green">3.75%</span></div>
+      <div class="ch-stat"><span class="ch-label">Avg. CPC</span><span class="ch-val">$0.06</span></div>
+    </div>
+
+    <div class="channel-card reveal d1">
+      <div class="channel-icon">📘</div>
+      <div class="channel-name">Meta Ads</div>
+      <div class="channel-period">2025 · Traffic · Reach · Engagement · Conversion</div>
+      <div class="ch-stat"><span class="ch-label">Total Spend</span><span class="ch-val">$17,676</span></div>
+      <div class="ch-stat"><span class="ch-label">Revenue (GA4)</span><span class="ch-val gold">$33,032</span></div>
+      <div class="ch-stat"><span class="ch-label">ROAS</span><span class="ch-val gold">1.9x</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Impressions</span><span class="ch-val">40,831,310</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Link Clicks</span><span class="ch-val">1,652,618</span></div>
+      <div class="ch-stat"><span class="ch-label">Avg. CPC</span><span class="ch-val green">$0.011</span></div>
+      <div class="ch-stat"><span class="ch-label">Best Campaign Reach</span><span class="ch-val">4,151,202</span></div>
+    </div>
+
+    <div class="channel-card reveal d2">
+      <div class="channel-icon">📧</div>
+      <div class="channel-name">Email Marketing</div>
+      <div class="channel-period">Full Year 2025 · Multi-language · EN · DE · RU · AR</div>
+      <div class="ch-stat"><span class="ch-label">Emails Delivered</span><span class="ch-val">227,576</span></div>
+      <div class="ch-stat"><span class="ch-label">Open Rate</span><span class="ch-val gold">48%</span></div>
+      <div class="ch-stat"><span class="ch-label">vs. Industry Average</span><span class="ch-val green">+19 pts</span></div>
+      <div class="ch-stat"><span class="ch-label">vs. Previous Year</span><span class="ch-val green">+10% YoY</span></div>
+      <div class="ch-stat"><span class="ch-label">Click Rate</span><span class="ch-val">3% (+2 vs avg)</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Clicks</span><span class="ch-val">7,341</span></div>
+      <div class="ch-stat"><span class="ch-label">Peak Open Rate</span><span class="ch-val gold">73% (RU)</span></div>
+    </div>
+  </div>
+
+  <!-- Spotlight -->
+  <div class="reveal" style="margin-top:48px;margin-bottom:14px"><div class="section-label" style="margin-bottom:0">Campaign Spotlight — Steigenberger El Tahrir Cairo</div></div>
+  <div class="spotlight-card reveal">
+    <div>
+      <div class="case-label" style="margin-bottom:6px">🇪🇬 Egyptian Package for Egyptian Market · Jul 16 – Aug 16, 2025</div>
+      <div class="sp-title">Steigenberger El Tahrir — Local Acquisition Campaign</div>
+      <div class="sp-desc">Highly targeted Meta campaign for the Egyptian domestic market during summer peak. Ultra-efficient CPC performance with 10,653 interactions — all within a lean $762 budget over one month.</div>
+      <div class="case-tags" style="margin-bottom:0">
+        <span class="tag">Meta Ads</span><span class="tag">Egyptian Market</span><span class="tag">Summer Season</span><span class="tag gold">1 Month · $762 Budget</span>
+      </div>
+      <div class="sp-stats" style="margin-top:24px">
+        <div><span class="sp-val">239,140</span><span class="sp-label">Impressions</span></div>
+        <div><span class="sp-val">8,300</span><span class="sp-label">Link Clicks</span></div>
+        <div><span class="sp-val">10,653</span><span class="sp-label">Interactions</span></div>
+        <div><span class="sp-val">$762</span><span class="sp-label">Total Spend</span></div>
+      </div>
+    </div>
+    <div class="sp-badge">
+      <span class="sb-val">$0.09</span>
+      <span class="sb-label">Cost Per Click</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTENT CREATION -->
+<section id="content">
+  <div class="reveal">
+    <div class="section-label">Organic Content Management</div>
+    <div class="section-title">Content <span>Creation</span></div>
+  </div>
+
+  <div class="content-grid">
+    <!-- Akassia FB -->
+    <div class="content-card reveal">
+      <div class="organic-badge">✦ 100% Organic — No Paid Boost</div>
+      <div class="cp-header">
+        <div class="cp-icon" style="background:rgba(24,119,242,.15);border:1px solid rgba(24,119,242,.3)">📘</div>
+        <div class="cp-name">Akassia Swiss Resort — Facebook</div>
+        <div class="cp-period">Dec 2024 – May 2025</div>
+      </div>
+      <div class="cm-grid">
+        <div class="cm"><span class="cm-val">1.2M</span><span class="cm-label">Views</span></div>
+        <div class="cm"><span class="cm-val">131.4K</span><span class="cm-label">Unique Viewers</span></div>
+        <div class="cm"><span class="cm-val">11.3K</span><span class="cm-label">Interactions</span></div>
+        <div class="cm"><span class="cm-val">281.5K</span><span class="cm-label">Profile Visits</span></div>
+        <div class="cm"><span class="cm-val" style="color:var(--green)">+2,200</span><span class="cm-label">New Followers</span></div>
+      </div>
+    </div>
+
+    <!-- Akassia IG -->
+    <div class="content-card reveal d1">
+      <div class="organic-badge">✦ 100% Organic — No Paid Boost</div>
+      <div class="cp-header">
+        <div class="cp-icon" style="background:rgba(193,53,132,.15);border:1px solid rgba(193,53,132,.3)">📸</div>
+        <div class="cp-name">Akassia Swiss Resort — Instagram</div>
+        <div class="cp-period">Dec 2024 – May 2025</div>
+      </div>
+      <div class="cm-grid">
+        <div class="cm"><span class="cm-val">534.7K</span><span class="cm-label">Views</span></div>
+        <div class="cm"><span class="cm-val">12.9K</span><span class="cm-label">Reach</span></div>
+        <div class="cm"><span class="cm-val">6K</span><span class="cm-label">Interactions</span></div>
+        <div class="cm"><span class="cm-val" style="color:var(--green)">+1,000</span><span class="cm-label">New Followers</span></div>
+      </div>
+    </div>
+
+    <!-- Tahrir full year -->
+    <div class="content-card reveal" style="grid-column:span 2">
+      <div class="cp-header">
+        <div class="cp-icon" style="background:rgba(240,165,0,.15);border:1px solid rgba(240,165,0,.2)">🏨</div>
+        <div class="cp-name">Steigenberger El Tahrir Cairo — Organic Social</div>
+        <div class="cp-period">Jan 1 – Dec 31, 2025</div>
+      </div>
+      <div class="cm-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="cm"><span class="cm-val">3.0M</span><span class="cm-label">FB Views</span></div>
+        <div class="cm"><span class="cm-val">12.6K</span><span class="cm-label">FB Interactions</span></div>
+        <div class="cm"><span class="cm-val">160.2K</span><span class="cm-label">FB Link Clicks</span></div>
+        <div class="cm"><span class="cm-val" style="color:var(--green)">+1,300</span><span class="cm-label">FB Followers</span></div>
+        <div class="cm"><span class="cm-val">165.4K</span><span class="cm-label">IG Views</span></div>
+        <div class="cm"><span class="cm-val">139.3K</span><span class="cm-label">IG Reach</span></div>
+        <div class="cm"><span class="cm-val">653</span><span class="cm-label">IG Interactions</span></div>
+        <div class="cm"><span class="cm-val" style="color:var(--green)">+2,000</span><span class="cm-label">IG Followers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AQUA DAHABEYA CASE STUDY -->
+<section id="aqua">
+  <div class="reveal">
+    <div class="section-label">Case Study — Apr–Dec 2024</div>
+    <div class="section-title">Aqua The <span>Dahabeya</span></div>
+  </div>
+
+  <div class="case-hero reveal" style="background:linear-gradient(135deg,rgba(16,185,129,.1) 0%,rgba(240,165,0,.05) 100%);border-color:rgba(16,185,129,.25);">
+    <div class="case-label" style="color:var(--green)">🛥️ Aqua The Dahabeya — Luxury Nile Cruise, Egypt</div>
+    <div class="case-title">International Awareness & Booking Campaigns</div>
+    <div class="case-sub">9-month multi-channel campaign across Google Ads (Performance Max + Search + Display) and Meta Ads — targeting 13 countries across Europe, the Americas, Middle East, and beyond. Objective: build awareness and drive direct bookings for a luxury Nile cruise experience.</div>
+    <div class="case-tags">
+      <span class="tag">Google Ads</span><span class="tag">Meta Ads</span><span class="tag">Performance Max</span>
+      <span class="tag" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);color:var(--green)">13 Countries</span>
+      <span class="tag gold">AR · AT · BR · CA · FR · DE · IT · KW · MX · RU · SA · ES · USA</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-box"><span class="kpi-val">$18,165</span><span class="kpi-label">Total Ad Spend</span><div class="kpi-note">Google + Meta combined</div></div>
+      <div class="kpi-box"><span class="kpi-val" style="color:var(--green)">52.6M</span><span class="kpi-label">Total Impressions</span><div class="kpi-note">Across all channels</div></div>
+      <div class="kpi-box"><span class="kpi-val">590K+</span><span class="kpi-label">Total Interactions</span><div class="kpi-note">Clicks + Engagements</div></div>
+      <div class="kpi-box"><span class="kpi-val" style="color:var(--green)">13</span><span class="kpi-label">Countries Targeted</span><div class="kpi-note">4 continents</div></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-bottom:16px"><div class="section-label" style="margin-bottom:0">Channel Breakdown</div></div>
+  <div class="channels-grid">
+
+    <div class="channel-card reveal" style="border-color:rgba(16,185,129,.15)">
+      <div class="channel-icon">🔍</div>
+      <div class="channel-name">Google Ads</div>
+      <div class="channel-period">Apr–Dec 2024 · Pmax + Search + Display + Brand</div>
+      <div class="ch-stat"><span class="ch-label">Total Spend</span><span class="ch-val">$9,851</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Impressions</span><span class="ch-val">4,401,036</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Interactions</span><span class="ch-val">391,602</span></div>
+      <div class="ch-stat"><span class="ch-label">Interaction Rate</span><span class="ch-val green">8.90%</span></div>
+      <div class="ch-stat"><span class="ch-label">Avg. CPC</span><span class="ch-val green">$0.025</span></div>
+      <div class="ch-stat"><span class="ch-label">Campaign Types</span><span class="ch-val" style="font-size:.76rem">Pmax · Search · Display</span></div>
+    </div>
+
+    <div class="channel-card reveal d1" style="border-color:rgba(16,185,129,.15)">
+      <div class="channel-icon">📘</div>
+      <div class="channel-name">Meta Ads</div>
+      <div class="channel-period">Apr–Dec 2024 · Traffic + Awareness</div>
+      <div class="ch-stat"><span class="ch-label">Total Spend</span><span class="ch-val">$8,315</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Impressions</span><span class="ch-val">48,243,073</span></div>
+      <div class="ch-stat"><span class="ch-label">Total Link Clicks</span><span class="ch-val">198,804</span></div>
+      <div class="ch-stat"><span class="ch-label">Avg. CPC</span><span class="ch-val green">$0.042</span></div>
+      <div class="ch-stat"><span class="ch-label">Best Campaign Reach</span><span class="ch-val">9,600,160</span></div>
+      <div class="ch-stat"><span class="ch-label">Awareness Impressions</span><span class="ch-val">29,043,715</span></div>
+    </div>
+
+    <!-- Markets card -->
+    <div class="channel-card reveal d2" style="border-color:rgba(16,185,129,.15)">
+      <div class="channel-icon">🌍</div>
+      <div class="channel-name">Target Markets</div>
+      <div class="channel-period">13 Countries · 4 Continents</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;">
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇦🇷 Argentina</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇦🇹 Austria</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇧🇷 Brazil</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇨🇦 Canada</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇫🇷 France</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇩🇪 Germany</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇮🇹 Italy</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇰🇼 Kuwait</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇲🇽 Mexico</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇷🇺 Russia</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇸🇦 Saudi Arabia</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇪🇸 Spain</span>
+        <span class="tag" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--green)">🇺🇸 USA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLIENTS -->
+<section class="clients-section" id="clients">
+  <div class="reveal">
+    <div class="section-label">Portfolio</div>
+    <div class="section-title">Hotel Brands <span>Managed</span></div>
+  </div>
+  <div class="clients-row reveal">
+    <div class="client-card"><div class="cl-star">🏆</div><div class="cl-name">Steigenberger El Tahrir Cairo</div><div class="cl-type">5-Star City Hotel</div><div class="cl-tags"><span class="cs">Google Ads</span><span class="cs">Meta</span><span class="cs">Content</span><span class="cs">SEO</span></div></div>
+    <div class="client-card"><div class="cl-star">🏆</div><div class="cl-name">Steigenberger Aldau Resort</div><div class="cl-type">5-Star Resort — Red Sea</div><div class="cl-tags"><span class="cs">Google Ads</span><span class="cs">Meta</span><span class="cs">Email</span><span class="cs">Pmax</span></div></div>
+    <div class="client-card"><div class="cl-star">⭐</div><div class="cl-name">Akassia Swiss Resort</div><div class="cl-type">Resort — Red Sea</div><div class="cl-tags"><span class="cs">Content</span><span class="cs">Social</span><span class="cs">CMS</span></div></div>
+    <div class="client-card"><div class="cl-star">⭐</div><div class="cl-name">Park Regency</div><div class="cl-type">Hotel — Egypt</div><div class="cl-tags"><span class="cs">Ads</span><span class="cs">Email</span><span class="cs">SEO</span></div></div>
+  </div>
+  <div class="clients-row reveal" style="margin-top:0">
+    <div class="client-card"><div class="cl-star">⭐</div><div class="cl-name">Dhara E2 Lodge</div><div class="cl-type">Boutique Lodge — Egypt</div><div class="cl-tags"><span class="cs">Meta</span><span class="cs">Content</span><span class="cs">CMS</span></div></div>
+    <div class="client-card"><div class="cl-star">⭐</div><div class="cl-name">Savoy Group</div><div class="cl-type">Hotel Group — Sharm El Sheikh</div><div class="cl-tags"><span class="cs">Google Ads</span><span class="cs">Meta</span><span class="cs">Email</span></div></div>
+    <div class="client-card"><div class="cl-star">⭐</div><div class="cl-name">Historya Nile Cruise</div><div class="cl-type">Nile Cruise — Upper Egypt</div><div class="cl-tags"><span class="cs">Ads</span><span class="cs">Content</span><span class="cs">SEO</span></div></div>
+    <div class="client-card"><div class="cl-star">⭐</div><div class="cl-name">Charmillion Group</div><div class="cl-type">Hotel Group — Red Sea</div><div class="cl-tags"><span class="cs">Meta</span><span class="cs">Email</span><span class="cs">CMS</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="reveal"><div class="section-label">Tech Stack</div><div class="section-title">Tools &amp; <span>Expertise</span></div></div>
+  <div class="tools-grid reveal">
+    <div><div class="tg-title">Paid Advertising</div><div class="tool-list">
+      <div class="tool-item">🔍 Google Ads — Search</div>
+      <div class="tool-item">⚡ Google Ads — Performance Max</div>
+      <div class="tool-item">🖼️ Google Ads — Display</div>
+      <div class="tool-item">▶️ Google Ads — Video (YouTube)</div>
+      <div class="tool-item">📘 Meta Ads (Facebook & Instagram)</div>
+    </div></div>
+    <div><div class="tg-title">Analytics, CRM & Email</div><div class="tool-list">
+      <div class="tool-item">📊 Google Analytics 4 (GA4)</div>
+      <div class="tool-item">📧 Mailchimp</div>
+      <div class="tool-item">🧡 HubSpot</div>
+      <div class="tool-item">📨 Constant Contact</div>
+      <div class="tool-item">🤖 AskSuite AI Chatbot</div>
+    </div></div>
+    <div><div class="tg-title">Hospitality & Creative</div><div class="tool-list">
+      <div class="tool-item">🏨 The Hotels Network</div>
+      <div class="tool-item">🌐 CMS Management & On-Page SEO</div>
+      <div class="tool-item">🎨 Adobe Photoshop</div>
+      <div class="tool-item">✏️ Adobe Illustrator</div>
+      <div class="tool-item">📋 Microsoft Office</div>
+    </div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTS -->
+<section class="certs-section">
+  <div class="reveal"><div class="section-label">Credentials</div><div class="section-title">Certified <span>Expert</span></div></div>
+  <div class="certs-grid reveal">
+    <div class="cert-card"><div class="cert-icon">🔍</div><div><div class="cert-name">Google Ads Search</div><div class="cert-issuer">Google Certified</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🖼️</div><div><div class="cert-name">Google Ads Display</div><div class="cert-issuer">Google Certified</div></div></div>
+    <div class="cert-card"><div class="cert-icon">▶️</div><div><div class="cert-name">Google Ads Video</div><div class="cert-issuer">Google Certified</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📊</div><div><div class="cert-name">Google Analytics GA4</div><div class="cert-issuer">Google Certified</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📘</div><div><div class="cert-name">Meta Ads Certification</div><div class="cert-issuer">Meta Certified</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🎓</div><div><div class="cert-name">Digital Marketing Professional</div><div class="cert-issuer">Udacity × MCIT / ITIDA</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label reveal" style="position:relative;z-index:1">Let's Build Something</div>
+  <div class="section-title reveal" style="position:relative;z-index:1;margin-bottom:16px">Ready to <span>Grow</span><br>Your Brand?</div>
+  <p class="contact-sub reveal">Hospitality digital marketing expert — Google Ads, Meta, Email, SEO & AI chatbot strategy.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:hbmfahmy@gmail.com" class="contact-link">✉️ hbmfahmy@gmail.com</a>
+    <a href="tel:+201094921167" class="contact-link">📞 +20 109 492 1167</a>
+    <a href="#" class="contact-link">💼 LinkedIn — Hussein Bakr</a>
+    <a href="#" class="contact-link">📍 Giza, Egypt</a>
+  </div>
+</section>
+
+<footer>
+  <div>Hussein Bakr Mahmoud Fahmy — Digital Marketing Specialist</div>
+  <span>© 2025 · hbmfahmy@gmail.com</span>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+  animRing();
+  document.querySelectorAll('a,.client-card,.metric-box,.channel-card,.content-card,.cert-card,.tool-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='52px';ring.style.height='52px';});
+    el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px';});
+  });
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
